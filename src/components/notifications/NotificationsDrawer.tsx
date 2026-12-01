@@ -41,7 +41,7 @@ export const NotificationsDrawer: React.FC = () => {
           <div className="space-y-3 overflow-y-auto max-h-[calc(100vh-140px)] pr-1">
             {notifications.length === 0 ? (
               <p className="text-xs text-slate-400 text-center py-8">
-                Chưa có thông báo nào
+                {t.notif_empty}
               </p>
             ) : (
               notifications.map((item) => (
@@ -68,16 +68,16 @@ export const NotificationsDrawer: React.FC = () => {
                     </div>
 
                     <span className="text-[10px] text-slate-400 font-mono">
-                      {item.timestamp}
+                      {language === 'vi' ? item.timestamp : (item.timestampEn || item.timestamp)}
                     </span>
                   </div>
 
                   <h4 className="text-xs font-bold text-[#0B2C5F]">
-                    {item.title}
+                    {language === 'vi' ? item.title : (item.titleEn || item.title)}
                   </h4>
 
                   <p className="text-xs text-[#5B6475] leading-relaxed bg-white p-2.5 rounded-xl border border-slate-200/60 font-mono text-[11px]">
-                    {item.message}
+                    {language === 'vi' ? item.message : (item.messageEn || item.message)}
                   </p>
                 </div>
               ))
@@ -87,7 +87,7 @@ export const NotificationsDrawer: React.FC = () => {
 
         {/* Footer info */}
         <div className="pt-4 border-t border-[#E6E8EF] text-[11px] text-slate-400 text-center">
-          Tin nhắn gửi tự động qua cổng SMS Brandname BAC A BANK
+          {t.notif_footer}
         </div>
       </div>
     </div>

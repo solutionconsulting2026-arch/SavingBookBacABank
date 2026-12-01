@@ -376,7 +376,9 @@ const initialNotifications: NotificationItem[] = [
     channel: 'sms',
     sender: 'BAC A BANK',
     title: 'Mã xác thực OTP đăng ký',
+    titleEn: 'Registration OTP Verification Code',
     message: 'BAC A BANK: Ma OTP xac thuc ho so vay CCSTK cua Quy khach la 123456. Hieu luc trong 60 giay. Khong chia se ma nay cho bat ky ai.',
+    messageEn: 'BAC A BANK: Your OTP code for CCSTK loan application verification is 123456. Valid for 60 seconds. Do not share this code with anyone.',
     timestamp: '09:15 14/10/2026',
     read: false,
   },
@@ -487,8 +489,11 @@ export const useJourneyStore = create<JourneyState>((set, get) => ({
       channel: 'sms',
       sender: 'BAC A BANK',
       title: 'Mã xác thực OTP đăng ký',
+      titleEn: 'Registration OTP Verification Code',
       message: 'BAC A BANK: Ma OTP xac thuc ho so vay CCSTK la 123456. Hieu luc trong 60 giay.',
-      timestamp: 'Ngay bay gio',
+      messageEn: 'BAC A BANK: Your OTP code for CCSTK loan verification is 123456. Valid for 60 seconds.',
+      timestamp: 'Ngay bây giờ',
+      timestampEn: 'Just now',
       read: false,
     };
     set((state) => ({
@@ -832,7 +837,9 @@ export const useJourneyStore = create<JourneyState>((set, get) => ({
         channel: 'sms',
         sender: 'BAC A BANK',
         title: 'Giải ngân thành công',
+        titleEn: 'Loan Disbursed Successfully',
         message: `BAC A BANK: TK 1210 0458 2101 +${(600000000).toLocaleString('vi-VN')} VND luc 09:25. So du kha dung: ${(625480000).toLocaleString('vi-VN')} VND. Giai ngan HDTD CCSTK-2026-000418.`,
+        messageEn: `BAC A BANK: Acct 1210 0458 2101 +600,000,000 VND at 09:25. Available balance: 625,480,000 VND. Disbursement for Credit Agmt CCSTK-2026-000418.`,
         timestamp: '09:25 14/10/2026',
         read: false,
       };

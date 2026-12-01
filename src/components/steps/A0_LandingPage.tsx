@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useJourneyStore } from '../../store/useJourneyStore';
-import { translations, formatVND, formatPercent } from '../../locales/i18n';
+import { translations, formatVND, formatRate } from '../../locales/i18n';
 import { CalculatorHeroIllustration } from '../illustrations/Illustrations';
 
 export const A0_LandingPage: React.FC = () => {
@@ -83,7 +83,9 @@ export const A0_LandingPage: React.FC = () => {
                         : 'bg-[#F6F7FB] text-[#5B6475] border-[#E6E8EF] hover:border-[#F26F21]'
                     }`}
                   >
-                    {val >= 1000000000 ? `${(val / 1000000000).toFixed(1)} Tỷ` : `${val / 1000000} Tr`}
+                    {val >= 1000000000
+                      ? `${(val / 1000000000).toFixed(1)} ${t.calc_unit_billion}`
+                      : `${val / 1000000} ${t.calc_unit_million}`}
                   </button>
                 ))}
               </div>
@@ -143,10 +145,10 @@ export const A0_LandingPage: React.FC = () => {
             <div className="text-center pb-4 border-b border-[#E6E8EF]">
               <span className="text-xs font-medium text-[#5B6475]">{t.calc_indicative_rate}</span>
               <div className="text-3xl font-black text-[#16A34A] mt-1 font-mono">
-                {formatPercent(indicativeRate)}
+                {formatRate(indicativeRate, language)}
               </div>
               <span className="text-[11px] text-slate-400 font-medium">
-                Lãi suất cạnh tranh nhất thị trường
+                {t.calc_rate_tagline}
               </span>
             </div>
 
@@ -164,9 +166,9 @@ export const A0_LandingPage: React.FC = () => {
                 </span>
               </div>
               <div className="flex justify-between items-center py-1">
-                <span className="text-[#5B6475]">Thời gian giải ngân dự kiến</span>
+                <span className="text-[#5B6475]">{t.calc_est_disbursement}</span>
                 <span className="font-bold text-[#16A34A] flex items-center">
-                  <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> &lt; 3 phút
+                  <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> {t.calc_est_disbursement_val}
                 </span>
               </div>
             </div>
@@ -256,13 +258,13 @@ export const A0_LandingPage: React.FC = () => {
         <div className="mt-8 pt-6 border-t border-[#E6E8EF] flex flex-wrap items-center justify-between gap-4 text-xs text-[#5B6475]">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-            <span>Mã hóa bảo mật TLS 1.3 theo tiêu chuẩn Ngân hàng Nhà nước</span>
+            <span>{t.landing_tls_trust}</span>
           </div>
           <button
             onClick={() => setStep(1)}
             className="text-xs font-bold text-[#F26F21] hover:text-[#D95F17] flex items-center space-x-1 cursor-pointer"
           >
-            <span>Tiến hành nộp hồ sơ trực tuyến</span>
+            <span>{t.landing_quick_apply}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

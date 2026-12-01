@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useJourneyStore } from '../../store/useJourneyStore';
-import { translations, formatVND, formatPercent } from '../../locales/i18n';
+import { translations, formatVND, formatRate } from '../../locales/i18n';
 import { TwoPanelShell } from '../layout/TwoPanelShell';
 import { DisbursementSuccessIllustration } from '../illustrations/Illustrations';
 
@@ -72,13 +72,13 @@ export const A7_DisbursementConfirmation: React.FC = () => {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
           <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-          <span>Giải ngân tức thì 24/7</span>
+          <span>{t.s7_left_badge}</span>
         </div>
         <h3 className="text-base font-bold text-[#0B2C5F]">
-          Hạch toán Core Banking tự động
+          {t.s7_left_title}
         </h3>
         <p className="text-xs text-[#5B6475] leading-relaxed max-w-xs mx-auto">
-          Số tiền giải ngân được ghi có ngay vào tài khoản thanh toán của bạn mà không cần chờ đợi thủ tục phê duyệt thủ công.
+          {t.s7_left_desc}
         </p>
       </div>
 
@@ -89,10 +89,10 @@ export const A7_DisbursementConfirmation: React.FC = () => {
       <div className="w-full bg-[#F6F7FB] rounded-xl p-3.5 border border-[#E6E8EF] text-[11px] text-[#5B6475] space-y-1.5">
         <div className="flex items-center space-x-2 text-[#16A34A] font-semibold">
           <CheckCircle2 className="w-3.5 h-3.5" />
-          <span>Thông báo biến động số dư</span>
+          <span>{t.s7_left_box_title}</span>
         </div>
         <p className="leading-relaxed">
-          BAC A BANK đã gửi tin nhắn SMS Brandname và thông báo qua ứng dụng BAC A BANK Mobile Banking để xác nhận giao dịch ghi có.
+          {t.s7_left_box_desc}
         </p>
       </div>
     </div>
@@ -104,7 +104,7 @@ export const A7_DisbursementConfirmation: React.FC = () => {
       {/* 4-Stage Sequential Disbursement Progress */}
       <div className="space-y-3">
         <h3 className="text-sm font-bold text-[#0B2C5F]">
-          Quy trình điều phối hệ thống ngân hàng lõi
+          {t.s7_core_process_title}
         </h3>
 
         <div className="space-y-2">
@@ -138,7 +138,7 @@ export const A7_DisbursementConfirmation: React.FC = () => {
 
                 {isDone && (
                   <span className="text-[10px] font-bold text-[#16A34A]">
-                    Hoàn tất ✓
+                    {t.s7_stage_done}
                   </span>
                 )}
               </div>
@@ -189,7 +189,7 @@ export const A7_DisbursementConfirmation: React.FC = () => {
                 {t.s7_rate_label}
               </span>
               <span className="font-semibold text-[#0B2C5F]">
-                {formatPercent(loan.indicativeRate)}
+                {formatRate(loan.indicativeRate, language)}
               </span>
             </div>
 
@@ -203,7 +203,7 @@ export const A7_DisbursementConfirmation: React.FC = () => {
             </div>
 
             <div className="col-span-2 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px]">
-              <span className="text-slate-500">Tài khoản thụ hưởng:</span>
+              <span className="text-slate-500">{t.s7_beneficiary_label}</span>
               <span className="font-mono font-bold text-[#0B2C5F]">
                 {loan.disbursementAccount} (NGUYEN THI LAN)
               </span>
@@ -214,7 +214,7 @@ export const A7_DisbursementConfirmation: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
               type="button"
-              onClick={() => alert('Đang tải xuống bộ hợp đồng điện tử đã ký số (PDF)...')}
+              onClick={() => alert(t.s7_download_alert)}
               className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-[#0B2C5F] border border-[#E6E8EF] font-bold text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-2xs"
             >
               <Download className="w-4 h-4 text-[#F26F21]" />
@@ -227,7 +227,7 @@ export const A7_DisbursementConfirmation: React.FC = () => {
               className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-[#0B2C5F] border border-[#E6E8EF] font-bold text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-2xs"
             >
               <Calendar className="w-4 h-4 text-[#16A34A]" />
-              <span>{reminderAdded ? 'Đã thêm nhắc hẹn ✓' : t.s7_btn_add_reminder}</span>
+              <span>{reminderAdded ? t.s7_reminder_added : t.s7_btn_add_reminder}</span>
             </button>
           </div>
 

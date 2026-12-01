@@ -27,7 +27,7 @@ export const Header: React.FC = () => {
           <button
             onClick={() => setStep(0)}
             className="flex items-center space-x-3 text-left focus:outline-none group cursor-pointer"
-            title="Trang chủ BAC A BANK"
+            title={t.header_home_title}
           >
             {/* Square Logo Tile */}
             <div className="w-12 h-12 rounded-xl bg-[#F26F21] flex items-center justify-center shadow-sm group-hover:bg-[#D95F17] transition-all overflow-hidden p-1.5">
@@ -58,7 +58,7 @@ export const Header: React.FC = () => {
                 BAC A BANK
               </span>
               <span className="text-[10px] font-semibold tracking-wider text-[#F26F21] mt-1 uppercase">
-                Ngân hàng TMCP Bắc Á
+                {t.header_bank_subtitle}
               </span>
             </div>
           </button>
@@ -89,7 +89,7 @@ export const Header: React.FC = () => {
           <button
             onClick={() => openTracker(true)}
             className="flex items-center space-x-2 px-3 py-2 rounded-xl text-xs font-semibold bg-[#F6F7FB] text-[#0B2C5F] hover:bg-[#E6E8EF] transition-all border border-[#E6E8EF] cursor-pointer"
-            title="Theo dõi trạng thái hồ sơ của tôi"
+            title={t.header_tracker_title}
           >
             <FileText className="w-4 h-4 text-[#F26F21]" />
             <span className="hidden sm:inline">{t.header_nav_tracker}</span>
@@ -102,7 +102,7 @@ export const Header: React.FC = () => {
           <button
             onClick={() => openNotifications(true)}
             className="relative p-2 rounded-xl text-[#5B6475] hover:text-[#0B2C5F] hover:bg-[#F6F7FB] transition-all cursor-pointer"
-            title="Hộp thư thông báo SMS / Email"
+            title={t.header_notifications_title}
           >
             <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
@@ -132,7 +132,7 @@ export const Header: React.FC = () => {
                 ? 'bg-[#0B2C5F] text-white border-[#0B2C5F]'
                 : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'
             }`}
-            title="Bật/Tắt bảng điều khiển Demo (Phím tắt: Shift + D)"
+            title={t.header_demo_title}
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#F7A823]" />
             <span className="hidden xl:inline text-[11px]">Demo [Shift+D]</span>

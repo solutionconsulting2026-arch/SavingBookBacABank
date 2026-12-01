@@ -12,7 +12,7 @@ import {
   Percent,
 } from 'lucide-react';
 import { useJourneyStore } from '../../store/useJourneyStore';
-import { translations, formatVND, formatPercent } from '../../locales/i18n';
+import { translations, formatVND, formatRate } from '../../locales/i18n';
 import { TwoPanelShell } from '../layout/TwoPanelShell';
 import { LoanCustomizerIllustration } from '../illustrations/Illustrations';
 
@@ -43,13 +43,13 @@ export const A4_LoanDetails: React.FC = () => {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EB] text-[#F26F21]">
           <Sliders className="w-3.5 h-3.5" />
-          <span>Linh hoạt phương án vay</span>
+          <span>{t.s4_left_badge}</span>
         </div>
         <h3 className="text-base font-bold text-[#0B2C5F]">
-          Tự do tùy biến hạn mức
+          {t.s4_left_title}
         </h3>
         <p className="text-xs text-[#5B6475] leading-relaxed max-w-xs mx-auto">
-          Chủ động lựa chọn số tiền vay và thời hạn mong muốn. Tiền giải ngân được chuyển trực tiếp vào tài khoản thanh toán BAC A BANK sau khi ký hợp đồng số.
+          {t.s4_left_desc}
         </p>
       </div>
 
@@ -60,10 +60,10 @@ export const A4_LoanDetails: React.FC = () => {
       <div className="w-full bg-[#F6F7FB] rounded-xl p-3.5 border border-[#E6E8EF] text-[11px] text-[#5B6475] space-y-1.5">
         <div className="flex items-center space-x-2 text-[#0B2C5F] font-semibold">
           <Building2 className="w-3.5 h-3.5 text-[#F26F21]" />
-          <span>Liên kết quầy giao dịch (O2O)</span>
+          <span>{t.s4_left_box_title}</span>
         </div>
         <p className="leading-relaxed">
-          Nếu cần hỗ trợ trực tiếp, bạn có thể lưu hồ sơ và mang mã QR đến bất kỳ phòng giao dịch nào để hoàn tất thủ tục ngay lập tức mà không phải khai báo lại.
+          {t.s4_left_box_desc}
         </p>
       </div>
     </div>
@@ -94,9 +94,9 @@ export const A4_LoanDetails: React.FC = () => {
         />
 
         <div className="flex justify-between text-[11px] text-slate-400 mt-1.5 font-mono">
-          <span>Tối thiểu: 10.000.000 ₫</span>
+          <span>{t.s4_min_label}</span>
           <span className="text-[#16A34A] font-semibold">
-            Tối đa: {formatVND(loan.maxLoanLimit)} ({loan.ltvRatio}% LTV)
+            {t.s4_max_label} {formatVND(loan.maxLoanLimit)} ({loan.ltvRatio}% LTV)
           </span>
         </div>
       </div>
@@ -148,12 +148,12 @@ export const A4_LoanDetails: React.FC = () => {
                   : 'bg-[#F6F7FB] text-[#5B6475] border-[#E6E8EF] hover:border-[#0B2C5F]'
               }`}
             >
-              {m} tháng
+              {m} {t.calc_months}
             </button>
           ))}
         </div>
         <p className="text-[11px] text-slate-400 mt-1">
-          * Thời hạn vay không vượt quá ngày đáo hạn của sổ tiết kiệm ({loan.maturityDate})
+          {t.s4_tenor_note} ({loan.maturityDate})
         </p>
       </div>
 
@@ -219,7 +219,7 @@ export const A4_LoanDetails: React.FC = () => {
             </div>
           </div>
           <span className="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-            Tài khoản hiện hữu ✓
+            {t.s4_existing_acc_badge}
           </span>
         </div>
       </div>
@@ -233,7 +233,7 @@ export const A4_LoanDetails: React.FC = () => {
         <div className="flex justify-between">
           <span className="text-[#5B6475]">{t.s4_card_rate}</span>
           <span className="font-bold text-[#16A34A] font-mono">
-            {formatPercent(loan.indicativeRate)}
+            {formatRate(loan.indicativeRate, language)}
           </span>
         </div>
 

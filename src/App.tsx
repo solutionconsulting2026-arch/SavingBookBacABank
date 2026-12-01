@@ -24,9 +24,13 @@ import { DemoScenarioController } from './components/demo/DemoScenarioController
 export function App() {
   const { currentStep, setStep, openTracker, openO2OModal, language } = useJourneyStore();
 
-  // Keep HTML lang attribute in sync with user selected language
+  // Keep HTML lang attribute and page title in sync with user selected language
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title =
+      language === 'vi'
+        ? 'BAC A BANK — Vay Cầm Cố Sổ Tiết Kiệm (CCSTK) Trực Tuyến'
+        : 'BAC A BANK — Savings Book–Secured Online Loan (CCSTK)';
   }, [language]);
 
   // Hash-based routing synchronization for demos

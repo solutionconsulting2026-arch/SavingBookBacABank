@@ -48,13 +48,13 @@ export const A5_AutomatedAssessment: React.FC = () => {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EB] text-[#F26F21]">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Hệ thống phê duyệt tự động STP</span>
+          <span>{t.s5_left_badge}</span>
         </div>
         <h3 className="text-base font-bold text-[#0B2C5F]">
-          Thẩm định đa tầng tức thì
+          {t.s5_left_title}
         </h3>
         <p className="text-xs text-[#5B6475] leading-relaxed max-w-xs mx-auto">
-          Quy trình ứng dụng công nghệ kết nối API trực tiếp với CIC, C06 và Core Banking giúp ra quyết định cấp tín dụng trong vòng 60 giây.
+          {t.s5_left_desc}
         </p>
       </div>
 
@@ -65,10 +65,10 @@ export const A5_AutomatedAssessment: React.FC = () => {
       <div className="w-full bg-[#F6F7FB] rounded-xl p-3.5 border border-[#E6E8EF] text-[11px] text-[#5B6475] space-y-1.5">
         <div className="flex items-center space-x-2 text-[#16A34A] font-semibold">
           <CheckCircle2 className="w-3.5 h-3.5" />
-          <span>Minh bạch tuyệt đối</span>
+          <span>{t.s5_left_box_title}</span>
         </div>
         <p className="leading-relaxed">
-          Mọi tiêu chí thẩm định đều được ghi nhận bằng mã định danh hệ thống và lưu trữ phục vụ đối soát, đảm bảo tuân thủ nghiêm ngặt chuẩn mực rủi ro tín dụng.
+          {t.s5_left_box_desc}
         </p>
       </div>
     </div>
@@ -80,17 +80,17 @@ export const A5_AutomatedAssessment: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold text-[#0B2C5F]">
-            Kiểm tra điều kiện cấp tín dụng tự động
+            {t.s5_panel_title}
           </h2>
           <p className="text-xs text-[#5B6475] mt-1">
-            Đang thực hiện 7 bước thẩm định bảo đảm và rủi ro
+            {t.s5_panel_sub}
           </p>
         </div>
 
         {assessmentStatus === 'running' && (
           <div className="flex items-center space-x-2 text-xs font-bold text-[#F26F21]">
             <RotateCcw className="w-4 h-4 animate-spin" />
-            <span className="hidden sm:inline">Đang kiểm tra...</span>
+            <span className="hidden sm:inline">{t.s5_checking_label}</span>
           </div>
         )}
       </div>
@@ -132,10 +132,10 @@ export const A5_AutomatedAssessment: React.FC = () => {
               {/* Title & Source */}
               <div className="min-w-0">
                 <span className="font-bold text-[#0B2C5F] block truncate">
-                  {item.titleVi}
+                  {language === 'vi' ? item.titleVi : item.titleEn}
                 </span>
                 <span className="text-[10px] text-slate-400 font-mono block">
-                  Nguồn: {item.sourceVi}
+                  {t.s5_source_prefix} {language === 'vi' ? item.sourceVi : item.sourceEn}
                 </span>
               </div>
             </div>
@@ -144,17 +144,17 @@ export const A5_AutomatedAssessment: React.FC = () => {
             <div className="shrink-0 text-right">
               {item.status === 'passed' && (
                 <span className="inline-block text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">
-                  {item.resultDetailVi}
+                  {language === 'vi' ? item.resultDetailVi : item.resultDetailEn}
                 </span>
               )}
               {item.status === 'failed' && (
                 <span className="inline-block text-[10px] font-bold text-red-800 bg-red-100 px-2 py-0.5 rounded-md">
-                  {item.resultDetailVi}
+                  {language === 'vi' ? item.resultDetailVi : item.resultDetailEn}
                 </span>
               )}
               {item.status === 'running' && (
                 <span className="text-[10px] font-medium text-amber-700">
-                  Đang đối soát...
+                  {t.s5_item_checking}
                 </span>
               )}
             </div>
@@ -183,7 +183,7 @@ export const A5_AutomatedAssessment: React.FC = () => {
               </div>
 
               <div className="p-3 bg-white/80 rounded-xl border border-emerald-200 flex justify-between text-xs font-mono">
-                <span className="text-slate-600">Hạn mức được phê duyệt:</span>
+                <span className="text-slate-600">{t.s5_approved_limit_label}</span>
                 <span className="font-black text-emerald-900">
                   {formatVND(loan.loanAmount)}
                 </span>
@@ -220,7 +220,7 @@ export const A5_AutomatedAssessment: React.FC = () => {
               <div className="p-3 bg-white/80 rounded-xl border border-amber-200 text-xs text-amber-900 space-y-1">
                 <div className="flex items-center space-x-2 font-bold">
                   <Building2 className="w-4 h-4 text-[#F26F21]" />
-                  <span>Đơn vị xử lý: Chi nhánh Hà Nội & Hội sở chính</span>
+                  <span>{t.s5_referred_unit}</span>
                 </div>
                 <p className="text-[11px] text-amber-700">
                   {t.s5_outcome_referred_sla}
@@ -242,7 +242,7 @@ export const A5_AutomatedAssessment: React.FC = () => {
                   onClick={() => setStep(6)}
                   className="py-3 px-5 rounded-xl bg-white text-[#0B2C5F] border border-[#E6E8EF] font-bold text-xs hover:bg-slate-50 cursor-pointer flex items-center justify-center space-x-1"
                 >
-                  <span>Xem trước hợp đồng</span>
+                  <span>{t.s5_btn_preview_contract}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -278,7 +278,7 @@ export const A5_AutomatedAssessment: React.FC = () => {
               ) : (
                 <div className="p-3 bg-white rounded-xl border border-red-200 text-xs font-semibold text-emerald-700 flex items-center justify-center space-x-2">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Đã ghi nhận yêu cầu! Chuyên viên quan hệ khách hàng sẽ liên hệ với Chị Lan trong vòng 30 phút.</span>
+                  <span>{t.s5_callback_confirmed}</span>
                 </div>
               )}
             </div>

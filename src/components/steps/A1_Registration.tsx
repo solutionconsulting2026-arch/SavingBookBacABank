@@ -59,7 +59,7 @@ export const A1_Registration: React.FC = () => {
     if (verifyRegistrationOtp(inputOtp)) {
       setOtpError(null);
     } else {
-      setOtpError('Mã OTP không chính xác. Vui lòng nhập 123456.');
+      setOtpError(t.s1_otp_error);
     }
   };
 
@@ -75,13 +75,13 @@ export const A1_Registration: React.FC = () => {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EB] text-[#F26F21]">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Bảo mật chuẩn ngân hàng</span>
+          <span>{t.s1_left_badge}</span>
         </div>
         <h3 className="text-base font-bold text-[#0B2C5F]">
-          Xác thực điện tử an toàn tuyệt đối
+          {t.s1_left_title}
         </h3>
         <p className="text-xs text-[#5B6475] leading-relaxed max-w-xs mx-auto">
-          Số điện thoại chính chủ và số CCCD gắn chip giúp BAC A BANK tự động tìm kiếm hồ sơ CIF và kích hoạt các quyền lợi ưu đãi lãi suất sẵn có của bạn.
+          {t.s1_left_desc}
         </p>
       </div>
 
@@ -92,10 +92,10 @@ export const A1_Registration: React.FC = () => {
       <div className="w-full bg-[#F6F7FB] rounded-xl p-3.5 border border-[#E6E8EF] text-[11px] text-[#5B6475] space-y-2">
         <div className="flex items-center space-x-2 text-[#0B2C5F] font-semibold">
           <Lock className="w-3.5 h-3.5 text-[#16A34A]" />
-          <span>Tuân thủ Nghị định 13/2023/NĐ-CP</span>
+          <span>{t.s1_left_box_title}</span>
         </div>
         <p className="leading-relaxed">
-          Mọi thông tin cá nhân và dữ liệu tín dụng được mã hóa đầu cuối và chỉ sử dụng cho mục đích thẩm định khoản vay của chính bạn.
+          {t.s1_left_box_desc}
         </p>
       </div>
     </div>
@@ -106,10 +106,10 @@ export const A1_Registration: React.FC = () => {
     <div className="space-y-6">
       <div>
         <h2 className="text-lg font-bold text-[#0B2C5F]">
-          Thông tin liên hệ & Số Căn cước công dân
+          {t.s1_form_title}
         </h2>
         <p className="text-xs text-[#5B6475] mt-1">
-          Cung cấp số thuê bao di động chính chủ để nhận mã OTP và kiểm tra điều kiện vay.
+          {t.s1_form_sub}
         </p>
       </div>
 
@@ -234,7 +234,7 @@ export const A1_Registration: React.FC = () => {
               onClick={handleVerifyOtp}
               className="px-5 py-2.5 bg-[#F26F21] hover:bg-[#D95F17] text-white font-bold text-xs rounded-xl transition-all cursor-pointer shrink-0"
             >
-              Xác thực
+              {t.s1_btn_verify_otp}
             </button>
           </div>
           {otpError && (
@@ -261,10 +261,10 @@ export const A1_Registration: React.FC = () => {
                 CIF: {customer.cif}
               </span>
               <span className="bg-emerald-100 px-2 py-0.5 rounded">
-                TK: {customer.currentAccount}
+                {t.s1_badge_acc} {customer.currentAccount}
               </span>
               <span className="bg-emerald-100 px-2 py-0.5 rounded">
-                CN: {customer.managingBranch}
+                {t.s1_badge_branch} {t.s1_branch_value}
               </span>
             </div>
           </div>

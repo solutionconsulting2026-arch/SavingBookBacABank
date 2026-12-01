@@ -1,9 +1,10 @@
 import React from 'react';
+import { useJourneyStore } from '../../store/useJourneyStore';
 
 export const CalculatorHeroIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => (
   <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="100" cy="100" r="90" fill="#FFF3EB" />
-    <circle cx="100" cy="100" r="70" stroke="#FDEEE3" stroke-width="4" stroke-dasharray="6 6" />
+    <circle cx="100" cy="100" r="70" stroke="#FDEEE3" strokeWidth="4" strokeDasharray="6 6" />
     {/* Calculator Card */}
     <rect x="55" y="45" width="90" height="110" rx="14" fill="#FFFFFF" stroke="#E6E8EF" strokeWidth="2.5" />
     <rect x="68" y="58" width="64" height="26" rx="6" fill="#0B2C5F" />
@@ -78,47 +79,59 @@ export const NfcChipIllustration: React.FC<{ className?: string }> = ({ classNam
   </svg>
 );
 
-export const SavingsVaultIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => (
-  <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="100" cy="100" r="85" fill="#FFF3EB" />
-    {/* Savings Passbook / Sổ tiết kiệm */}
-    <rect x="45" y="50" width="85" height="105" rx="8" fill="#F26F21" />
-    <rect x="52" y="58" width="71" height="89" rx="5" fill="#FFFFFF" />
-    <text x="60" y="75" fill="#0B2C5F" fontSize="10" fontWeight="bold">BAC A BANK</text>
-    <text x="60" y="87" fill="#F26F21" fontSize="8" fontWeight="600">SỔ TIẾT KIỆM</text>
-    <rect x="60" y="96" width="55" height="3" fill="#E6E8EF" />
-    <rect x="60" y="103" width="45" height="3" fill="#E6E8EF" />
-    <rect x="60" y="110" width="50" height="3" fill="#E6E8EF" />
-    <circle cx="98" cy="128" r="8" fill="#FFF3EB" />
-    <text x="94" y="132" fill="#F26F21" fontSize="10" fontWeight="bold">★</text>
-    {/* Golden Lock / Khóa phong tỏa an toàn */}
-    <g transform="translate(115, 95)">
-      <path d="M12 18V10C12 5.58 15.58 2 20 2C24.42 2 28 5.58 28 10V18" stroke="#0B2C5F" strokeWidth="3" fill="none" />
-      <rect x="6" y="18" width="28" height="24" rx="6" fill="#F7A823" stroke="#0B2C5F" strokeWidth="2.5" />
-      <circle cx="20" cy="28" r="3" fill="#0B2C5F" />
-      <path d="M20 31V35" stroke="#0B2C5F" strokeWidth="2" strokeLinecap="round" />
-    </g>
-  </svg>
-);
+export const SavingsVaultIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => {
+  const { language } = useJourneyStore();
+  return (
+    <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="85" fill="#FFF3EB" />
+      {/* Savings Passbook / Sổ tiết kiệm */}
+      <rect x="45" y="50" width="85" height="105" rx="8" fill="#F26F21" />
+      <rect x="52" y="58" width="71" height="89" rx="5" fill="#FFFFFF" />
+      <text x="60" y="75" fill="#0B2C5F" fontSize="10" fontWeight="bold">BAC A BANK</text>
+      <text x="60" y="87" fill="#F26F21" fontSize="7.5" fontWeight="600">
+        {language === 'vi' ? 'SỔ TIẾT KIỆM' : 'SAVINGS BOOK'}
+      </text>
+      <rect x="60" y="96" width="55" height="3" fill="#E6E8EF" />
+      <rect x="60" y="103" width="45" height="3" fill="#E6E8EF" />
+      <rect x="60" y="110" width="50" height="3" fill="#E6E8EF" />
+      <circle cx="98" cy="128" r="8" fill="#FFF3EB" />
+      <text x="94" y="132" fill="#F26F21" fontSize="10" fontWeight="bold">★</text>
+      {/* Golden Lock / Khóa phong tỏa an toàn */}
+      <g transform="translate(115, 95)">
+        <path d="M12 18V10C12 5.58 15.58 2 20 2C24.42 2 28 5.58 28 10V18" stroke="#0B2C5F" strokeWidth="3" fill="none" />
+        <rect x="6" y="18" width="28" height="24" rx="6" fill="#F7A823" stroke="#0B2C5F" strokeWidth="2.5" />
+        <circle cx="20" cy="28" r="3" fill="#0B2C5F" />
+        <path d="M20 31V35" stroke="#0B2C5F" strokeWidth="2" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+};
 
-export const LoanCustomizerIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => (
-  <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="100" cy="100" r="85" fill="#FFF3EB" />
-    {/* Form Card */}
-    <rect x="45" y="45" width="110" height="110" rx="14" fill="#FFFFFF" stroke="#E6E8EF" strokeWidth="2.5" />
-    {/* Slider Track */}
-    <rect x="60" y="70" width="80" height="8" rx="4" fill="#FDEEE3" />
-    <rect x="60" y="70" width="55" height="8" rx="4" fill="#F26F21" />
-    <circle cx="115" cy="74" r="8" fill="#0B2C5F" stroke="#FFFFFF" strokeWidth="2.5" />
-    {/* Metric Display */}
-    <rect x="60" y="95" width="80" height="24" rx="6" fill="#F6F7FB" stroke="#E6E8EF" />
-    <text x="68" y="111" fill="#0B2C5F" fontSize="10" fontWeight="bold">600.000.000 ₫</text>
-    <rect x="60" y="128" width="36" height="12" rx="6" fill="#16A34A" />
-    <text x="65" y="137" fill="#FFFFFF" fontSize="8" fontWeight="bold">7,80%/NĂM</text>
-    <rect x="102" y="128" width="38" height="12" rx="6" fill="#0B2C5F" />
-    <text x="107" y="137" fill="#FFFFFF" fontSize="8" fontWeight="bold">12 THÁNG</text>
-  </svg>
-);
+export const LoanCustomizerIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => {
+  const { language } = useJourneyStore();
+  return (
+    <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="85" fill="#FFF3EB" />
+      {/* Form Card */}
+      <rect x="45" y="45" width="110" height="110" rx="14" fill="#FFFFFF" stroke="#E6E8EF" strokeWidth="2.5" />
+      {/* Slider Track */}
+      <rect x="60" y="70" width="80" height="8" rx="4" fill="#FDEEE3" />
+      <rect x="60" y="70" width="55" height="8" rx="4" fill="#F26F21" />
+      <circle cx="115" cy="74" r="8" fill="#0B2C5F" stroke="#FFFFFF" strokeWidth="2.5" />
+      {/* Metric Display */}
+      <rect x="60" y="95" width="80" height="24" rx="6" fill="#F6F7FB" stroke="#E6E8EF" />
+      <text x="68" y="111" fill="#0B2C5F" fontSize="10" fontWeight="bold">600.000.000 ₫</text>
+      <rect x="60" y="128" width="38" height="12" rx="6" fill="#16A34A" />
+      <text x="64" y="137" fill="#FFFFFF" fontSize="7.5" fontWeight="bold">
+        {language === 'vi' ? '7,80%/NĂM' : '7.80%/YR'}
+      </text>
+      <rect x="102" y="128" width="38" height="12" rx="6" fill="#0B2C5F" />
+      <text x="106" y="137" fill="#FFFFFF" fontSize="7.5" fontWeight="bold">
+        {language === 'vi' ? '12 THÁNG' : '12 MOS'}
+      </text>
+    </svg>
+  );
+};
 
 export const AutomatedEngineIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => (
   <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -143,27 +156,32 @@ export const AutomatedEngineIllustration: React.FC<{ className?: string }> = ({ 
   </svg>
 );
 
-export const DigitalSignatureIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => (
-  <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="100" cy="100" r="85" fill="#FFF3EB" />
-    {/* Contract Sheet */}
-    <rect x="50" y="40" width="85" height="115" rx="8" fill="#FFFFFF" stroke="#0B2C5F" strokeWidth="2.5" />
-    <rect x="62" y="55" width="60" height="5" rx="2" fill="#E6E8EF" />
-    <rect x="62" y="66" width="50" height="4" rx="2" fill="#E6E8EF" />
-    <rect x="62" y="76" width="55" height="4" rx="2" fill="#E6E8EF" />
-    <rect x="62" y="86" width="45" height="4" rx="2" fill="#E6E8EF" />
-    {/* Digital Seal / Con dấu ký số */}
-    <rect x="62" y="105" width="62" height="35" rx="4" fill="#FFF3EB" stroke="#F26F21" strokeWidth="1.5" strokeDasharray="3 3" />
-    <path d="M70 125C75 115 80 130 85 120C90 115 95 125 105 120" stroke="#F26F21" strokeWidth="2" strokeLinecap="round" />
-    <text x="68" y="115" fill="#0B2C5F" fontSize="6.5" fontWeight="bold">CHỮ KÝ SỐ BAC A BANK</text>
-    {/* Fountain Pen */}
-    <g transform="translate(125, 45)">
-      <path d="M10 5L30 25L25 35L5 15L10 5Z" fill="#0B2C5F" />
-      <path d="M5 15L0 40L15 25" fill="#F7A823" />
-      <circle cx="7" cy="27" r="1.5" fill="#0B2C5F" />
-    </g>
-  </svg>
-);
+export const DigitalSignatureIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => {
+  const { language } = useJourneyStore();
+  return (
+    <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="85" fill="#FFF3EB" />
+      {/* Contract Sheet */}
+      <rect x="50" y="40" width="85" height="115" rx="8" fill="#FFFFFF" stroke="#0B2C5F" strokeWidth="2.5" />
+      <rect x="62" y="55" width="60" height="5" rx="2" fill="#E6E8EF" />
+      <rect x="62" y="66" width="50" height="4" rx="2" fill="#E6E8EF" />
+      <rect x="62" y="76" width="55" height="4" rx="2" fill="#E6E8EF" />
+      <rect x="62" y="86" width="45" height="4" rx="2" fill="#E6E8EF" />
+      {/* Digital Seal / Con dấu ký số */}
+      <rect x="62" y="105" width="62" height="35" rx="4" fill="#FFF3EB" stroke="#F26F21" strokeWidth="1.5" strokeDasharray="3 3" />
+      <path d="M70 125C75 115 80 130 85 120C90 115 95 125 105 120" stroke="#F26F21" strokeWidth="2" strokeLinecap="round" />
+      <text x="68" y="115" fill="#0B2C5F" fontSize="6" fontWeight="bold">
+        {language === 'vi' ? 'CHỮ KÝ SỐ BAC A BANK' : 'BAC A BANK E-SIGN'}
+      </text>
+      {/* Fountain Pen */}
+      <g transform="translate(125, 45)">
+        <path d="M10 5L30 25L25 35L5 15L10 5Z" fill="#0B2C5F" />
+        <path d="M5 15L0 40L15 25" fill="#F7A823" />
+        <circle cx="7" cy="27" r="1.5" fill="#0B2C5F" />
+      </g>
+    </svg>
+  );
+};
 
 export const DisbursementSuccessIllustration: React.FC<{ className?: string }> = ({ className = 'w-48 h-48' }) => (
   <svg className={className} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">

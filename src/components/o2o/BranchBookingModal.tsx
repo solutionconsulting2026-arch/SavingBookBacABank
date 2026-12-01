@@ -64,7 +64,7 @@ export const BranchBookingModal: React.FC = () => {
             </span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#0B2C5F]">
-            Mã tiếp nhận: {loan.refNo}
+            {t.o2o_ref_code} {loan.refNo}
           </h2>
           <p className="text-xs text-[#5B6475] leading-relaxed">
             {t.o2o_modal_sub}
@@ -84,16 +84,24 @@ export const BranchBookingModal: React.FC = () => {
                 className="w-full p-3 bg-[#F6F7FB] border border-[#E6E8EF] rounded-xl font-medium text-[#0B2C5F] focus:outline-none focus:border-[#F26F21]"
               >
                 <option value="Chi nhánh Hà Nội – PGD Lý Thường Kiệt (25 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội)">
-                  Chi nhánh Hà Nội – PGD Lý Thường Kiệt (Gần bạn nhất)
+                  {language === 'vi'
+                    ? 'Chi nhánh Hà Nội – PGD Lý Thường Kiệt (Gần bạn nhất)'
+                    : 'Hanoi Branch – Ly Thuong Kiet Office (Nearest to you)'}
                 </option>
                 <option value="Chi nhánh Cầu Giấy (Tòa nhà HITC, 239 Xuân Thủy, Cầu Giấy, Hà Nội)">
-                  Chi nhánh Cầu Giấy (239 Xuân Thủy, Cầu Giấy)
+                  {language === 'vi'
+                    ? 'Chi nhánh Cầu Giấy (239 Xuân Thủy, Cầu Giấy)'
+                    : 'Cau Giay Branch (239 Xuan Thuy, Cau Giay)'}
                 </option>
                 <option value="Chi nhánh Ba Đình (45 Kim Mã, Ba Đình, Hà Nội)">
-                  Chi nhánh Ba Đình (45 Kim Mã, Ba Đình)
+                  {language === 'vi'
+                    ? 'Chi nhánh Ba Đình (45 Kim Mã, Ba Đình)'
+                    : 'Ba Dinh Branch (45 Kim Ma, Ba Dinh)'}
                 </option>
                 <option value="Hội sở chính Nghệ An (117 Quang Trung, TP Vinh)">
-                  Hội sở chính (117 Quang Trung, TP Vinh, Nghệ An)
+                  {language === 'vi'
+                    ? 'Hội sở chính (117 Quang Trung, TP Vinh, Nghệ An)'
+                    : 'Head Office (117 Quang Trung, Vinh City, Nghe An)'}
                 </option>
               </select>
             </div>
@@ -121,10 +129,18 @@ export const BranchBookingModal: React.FC = () => {
                   onChange={(e) => setTimeSlot(e.target.value)}
                   className="w-full p-2.5 bg-[#F6F7FB] border border-[#E6E8EF] rounded-xl text-[#0B2C5F]"
                 >
-                  <option value="08:30 - 09:00 Sáng">08:30 - 09:00 Sáng</option>
-                  <option value="09:30 - 10:00 Sáng">09:30 - 10:00 Sáng</option>
-                  <option value="14:00 - 14:30 Chiều">14:00 - 14:30 Chiều</option>
-                  <option value="15:30 - 16:00 Chiều">15:30 - 16:00 Chiều</option>
+                  <option value="08:30 - 09:00 Sáng">
+                    {language === 'vi' ? '08:30 - 09:00 Sáng' : '08:30 - 09:00 AM'}
+                  </option>
+                  <option value="09:30 - 10:00 Sáng">
+                    {language === 'vi' ? '09:30 - 10:00 Sáng' : '09:30 - 10:00 AM'}
+                  </option>
+                  <option value="14:00 - 14:30 Chiều">
+                    {language === 'vi' ? '14:00 - 14:30 Chiều' : '02:00 - 02:30 PM'}
+                  </option>
+                  <option value="15:30 - 16:00 Chiều">
+                    {language === 'vi' ? '15:30 - 16:00 Chiều' : '03:30 - 04:00 PM'}
+                  </option>
                 </select>
               </div>
             </div>
@@ -132,10 +148,18 @@ export const BranchBookingModal: React.FC = () => {
             {/* Application Data Summary Badge */}
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
               <span className="font-bold text-[#0B2C5F] block">
-                Dữ liệu đã tự động bảo lưu trên máy chủ:
+                {t.o2o_saved_summary_title}
               </span>
               <p className="text-[11px] text-[#5B6475]">
-                Khoản vay: <strong className="text-[#0B2C5F] font-mono">{formatVND(loan.loanAmount)}</strong> · Kỳ hạn: {loan.tenorMonths} tháng · eKYC CCCD {customer.cccd} (Đã xác thực)
+                {language === 'vi' ? (
+                  <>
+                    Khoản vay: <strong className="text-[#0B2C5F] font-mono">{formatVND(loan.loanAmount)}</strong> · Kỳ hạn: {loan.tenorMonths} tháng · eKYC CCCD {customer.cccd} (Đã xác thực)
+                  </>
+                ) : (
+                  <>
+                    Loan: <strong className="text-[#0B2C5F] font-mono">{formatVND(loan.loanAmount)}</strong> · Tenor: {loan.tenorMonths} months · eKYC CCCD {customer.cccd} (Verified)
+                  </>
+                )}
               </p>
             </div>
 
@@ -158,10 +182,10 @@ export const BranchBookingModal: React.FC = () => {
 
               <div>
                 <h3 className="text-sm font-extrabold text-[#0B2C5F]">
-                  ĐẶT LỊCH HẸN THÀNH CÔNG!
+                  {t.o2o_booked_title}
                 </h3>
                 <p className="text-[11px] text-amber-900 mt-1">
-                  Đã gửi SMS xác nhận và chỉ đường tới số 0912 345 678
+                  {t.o2o_booked_sms_sent}
                 </p>
               </div>
 

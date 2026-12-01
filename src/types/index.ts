@@ -119,8 +119,11 @@ export interface NotificationItem {
   channel: 'sms' | 'email';
   sender: string;
   title: string;
+  titleEn?: string;
   message: string;
+  messageEn?: string;
   timestamp: string;
+  timestampEn?: string;
   read: boolean;
 }
 

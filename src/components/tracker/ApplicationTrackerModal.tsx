@@ -70,10 +70,10 @@ export const ApplicationTrackerModal: React.FC = () => {
             </span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-[#0B2C5F]">
-            Mã hồ sơ: {loan.refNo}
+            {t.tracker_ref_label} {loan.refNo}
           </h2>
           <p className="text-xs text-[#5B6475]">
-            Khách hàng: NGUYỄN THỊ LAN · Số tiền đề nghị: <strong className="text-[#0B2C5F] font-mono">{formatVND(loan.loanAmount)}</strong>
+            {t.tracker_customer_line} <strong className="text-[#0B2C5F] font-mono">{formatVND(loan.loanAmount)}</strong>
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export const ApplicationTrackerModal: React.FC = () => {
                   {t.tracker_doc_req_alert}
                 </h4>
                 <p className="text-[11px] text-amber-700 mt-0.5">
-                  Vui lòng tải lên ảnh hoặc file hóa đơn VAT, hợp đồng mua sắm để chứng minh mục đích vay vốn.
+                  {t.tracker_doc_req_sub}
                 </p>
               </div>
             </div>
@@ -158,7 +158,7 @@ export const ApplicationTrackerModal: React.FC = () => {
                             : 'text-slate-400'
                         }`}
                       >
-                        {stage.labelVi}
+                        {language === 'vi' ? stage.labelVi : stage.labelEn}
                       </span>
                       {stage.timestamp && (
                         <span className="text-[10px] text-slate-400 font-mono">
@@ -168,17 +168,19 @@ export const ApplicationTrackerModal: React.FC = () => {
                     </div>
 
                     <div className="flex items-center space-x-2 text-[11px] text-[#5B6475]">
-                      <span className="font-medium">Thời gian: {stage.slaVi}</span>
+                      <span className="font-medium">
+                        {t.tracker_time_prefix} {language === 'vi' ? stage.slaVi : stage.slaEn}
+                      </span>
                       {isInProgress && (
                         <span className="px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">
-                          Đang xử lý
+                          {t.tracker_status_in_progress}
                         </span>
                       )}
                     </div>
 
-                    {stage.noteVi && (
+                    {(stage.noteVi || stage.noteEn) && (
                       <p className="text-[11px] text-slate-500 italic bg-slate-50 p-2 rounded-lg border border-slate-100">
-                        {stage.noteVi}
+                        {language === 'vi' ? stage.noteVi : stage.noteEn}
                       </p>
                     )}
                   </div>
@@ -190,7 +192,7 @@ export const ApplicationTrackerModal: React.FC = () => {
         {/* Footer Actions */}
         <div className="pt-4 border-t border-[#E6E8EF] flex justify-between items-center">
           <span className="text-[11px] text-slate-400">
-            Dữ liệu đồng bộ trực tiếp từ hệ thống Core Banking
+            {t.tracker_sync_footer}
           </span>
           <button
             type="button"

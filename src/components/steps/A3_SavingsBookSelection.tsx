@@ -14,7 +14,7 @@ import {
   Percent,
 } from 'lucide-react';
 import { useJourneyStore } from '../../store/useJourneyStore';
-import { translations, formatVND, formatPercent } from '../../locales/i18n';
+import { translations, formatVND, formatRate } from '../../locales/i18n';
 import { TwoPanelShell } from '../layout/TwoPanelShell';
 import { SavingsVaultIllustration } from '../illustrations/Illustrations';
 
@@ -53,13 +53,13 @@ export const A3_SavingsBookSelection: React.FC = () => {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FFF3EB] text-[#F26F21]">
           <Vault className="w-3.5 h-3.5" />
-          <span>Core Banking BAC A BANK</span>
+          <span>{t.s3_left_badge}</span>
         </div>
         <h3 className="text-base font-bold text-[#0B2C5F]">
-          Giữ nguyên lãi suất tiền gửi
+          {t.s3_left_title}
         </h3>
         <p className="text-xs text-[#5B6475] leading-relaxed max-w-xs mx-auto">
-          Sổ tiết kiệm của bạn được phong tỏa bảo đảm khoản vay trên hệ thống Core Banking nhưng vẫn sinh lãi 100% theo đúng thỏa thuận ban đầu đến ngày đáo hạn.
+          {t.s3_left_desc}
         </p>
       </div>
 
@@ -70,10 +70,10 @@ export const A3_SavingsBookSelection: React.FC = () => {
       <div className="w-full bg-[#F6F7FB] rounded-xl p-3.5 border border-[#E6E8EF] text-[11px] text-[#5B6475] space-y-2">
         <div className="flex items-center space-x-2 text-[#0B2C5F] font-semibold">
           <Lock className="w-3.5 h-3.5 text-[#F26F21]" />
-          <span>Lệnh phong tỏa tự động</span>
+          <span>{t.s3_left_box_title}</span>
         </div>
         <p className="leading-relaxed">
-          Không cần mang nộp sổ vật lý đến ngân hàng (đối với sổ tiết kiệm online). Tiền gửi tự động giải tỏa ngay sau khi hoàn tất trả nợ khoản vay.
+          {t.s3_left_box_desc}
         </p>
       </div>
     </div>
@@ -127,7 +127,7 @@ export const A3_SavingsBookSelection: React.FC = () => {
       {activeTab === 'online' && (
         <div className="space-y-3">
           <p className="text-xs text-[#5B6475]">
-            Chọn một hoặc nhiều sổ tiết kiệm để tối ưu hạn mức vay mong muốn (Tối đa 95% giá trị gốc):
+            {t.s3_online_hint}
           </p>
 
           <div className="space-y-2.5">
@@ -179,11 +179,13 @@ export const A3_SavingsBookSelection: React.FC = () => {
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-[#5B6475] mt-0.5">{book.typeLabelVi}</p>
+                          <p className="text-xs text-[#5B6475] mt-0.5">
+                            {language === 'vi' ? book.typeLabelVi : book.typeLabelEn}
+                          </p>
                           <div className="flex items-center space-x-3 text-[11px] text-slate-400 mt-1.5 font-mono">
-                            <span>Lãi suất: {book.interestRate}%/năm</span>
+                            <span>{t.s3_col_rate}: {formatRate(book.interestRate, language)}</span>
                             <span>•</span>
-                            <span>Đáo hạn: {book.maturityDate}</span>
+                            <span>{t.s3_col_maturity}: {book.maturityDate}</span>
                           </div>
                         </div>
                       </div>
@@ -195,17 +197,19 @@ export const A3_SavingsBookSelection: React.FC = () => {
                         </span>
                         {book.eligible && (
                           <span className="text-[10px] text-emerald-700 font-semibold block mt-0.5">
-                            Vay tối đa: {formatVND(book.principal * 0.95)}
+                            {t.s3_max_loan_prefix} {formatVND(book.principal * 0.95)}
                           </span>
                         )}
                       </div>
                     </div>
 
                     {/* Ineligible Explanation */}
-                    {!book.eligible && book.ineligibleReasonVi && (
+                    {!book.eligible && (book.ineligibleReasonVi || book.ineligibleReasonEn) && (
                       <div className="mt-2.5 pt-2 border-t border-slate-200/80 text-[11px] text-amber-800 flex items-center space-x-1.5">
                         <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
-                        <span>{book.ineligibleReasonVi}</span>
+                        <span>
+                          {language === 'vi' ? book.ineligibleReasonVi : book.ineligibleReasonEn}
+                        </span>
                       </div>
                     )}
                   </div>
@@ -234,7 +238,7 @@ export const A3_SavingsBookSelection: React.FC = () => {
                 className="py-2.5 px-5 rounded-xl bg-[#0B2C5F] hover:bg-[#061B3D] text-white font-bold text-xs shadow-xs transition-all cursor-pointer inline-flex items-center space-x-2"
               >
                 <FileCheck2 className="w-4 h-4 text-[#F7A823]" />
-                <span>Mô phỏng chụp ảnh & quét OCR sổ giấy</span>
+                <span>{t.s3_paper_btn_scan}</span>
               </button>
             ) : (
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center justify-center space-x-2">
@@ -247,14 +251,14 @@ export const A3_SavingsBookSelection: React.FC = () => {
           {paperBookUploaded && (
             <div className="p-4 rounded-2xl border border-emerald-300 bg-emerald-50/30 space-y-2 text-xs">
               <div className="flex justify-between font-bold text-[#0B2C5F]">
-                <span>Sổ giấy: STK-2026-009941</span>
+                <span>{t.s3_paper_card_title}</span>
                 <span className="font-mono text-emerald-700">600.000.000 ₫</span>
               </div>
               <p className="text-[11px] text-slate-500">
-                Kỳ hạn 12 tháng · Lãi suất 5,60%/năm · Đáo hạn: 15/03/2027
+                {t.s3_paper_card_meta}
               </p>
               <div className="pt-2 border-t border-emerald-200 text-[10px] text-amber-800 font-medium">
-                * Lưu ý: Khách hàng cần bàn giao bản gốc sổ tiết kiệm giấy tại quầy giao dịch trước khi nhận giải ngân (Hệ thống đã thêm Biên bản bàn giao STK vào hợp đồng).
+                {t.s3_paper_card_note}
               </div>
             </div>
           )}
@@ -329,7 +333,7 @@ export const A3_SavingsBookSelection: React.FC = () => {
                       onClick={grantThirdPartyConsent}
                       className="px-3 py-1 bg-[#16A34A] text-white rounded-lg font-bold text-[11px] cursor-pointer"
                     >
-                      Mô phỏng chủ sổ bấm Đồng ý
+                      {t.s3_thirdparty_btn_simulate}
                     </button>
                   </div>
                 </div>
@@ -351,7 +355,7 @@ export const A3_SavingsBookSelection: React.FC = () => {
         <div className="flex justify-between items-center text-xs">
           <span className="text-[#5B6475]">{t.s3_summary_selected}</span>
           <span className="font-bold text-[#0B2C5F] font-mono">
-            {selectedBookNos.length} sổ tiết kiệm
+            {selectedBookNos.length} {t.s3_summary_books_unit}
           </span>
         </div>
 
