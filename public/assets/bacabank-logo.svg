@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <!-- Bac A Bank Lotus Icon / Tile Mark -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#F26F21"/>
+  <!-- Stylized Lotus Petal Elements -->
+  <path d="M32 14C32 14 38 24 38 31C38 35 35 38 32 38C29 38 26 35 26 31C26 24 32 14 32 14Z" fill="#FFFFFF"/>
+  <path d="M32 38C27 38 18 35 17 28C22 27 28 30 32 34" stroke="#FFF3EB" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 38C37 38 46 35 47 28C42 27 36 30 32 34" stroke="#FFF3EB" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="32" cy="45" r="3" fill="#F7A823"/>
+  
+  <!-- Text Wordmark: BAC A BANK -->
+  <text x="76" y="36" fill="#0B2C5F" font-family="'Be Vietnam Pro', sans-serif" font-weight="800" font-size="24" letter-spacing="0.5">BAC A BANK</text>
+  <text x="76" y="52" fill="#F26F21" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="10.5" letter-spacing="1.2">NGÂN HÀNG TMCP BẮC Á</text>
+</svg>

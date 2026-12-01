@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --color-baca-primary: #F26F21;
+  --color-baca-primary-hover: #D95F17;
+  --color-baca-primary-tint: #FFF3EB;
+  --color-baca-primary-light: #FDEEE3;
+  
+  --color-baca-navy: #0B2C5F;
+  --color-baca-navy-dark: #061B3D;
+  --color-baca-navy-light: #163A75;
+  
+  --color-baca-accent: #F7A823;
+  --color-baca-neutral-bg: #F6F7FB;
+  --color-baca-border: #E6E8EF;
+  --color-baca-text-body: #5B6475;
+  --color-baca-text-heading: #0B2C5F;
+}
+
+:root {
+  --baca-primary: #F26F21;
+  --baca-primary-hover: #D95F17;
+  --baca-primary-tint: #FFF3EB;
+  --baca-navy: #0B2C5F;
+  --baca-accent: #F7A823;
+  --baca-bg: #F6F7FB;
+  --baca-border: #E6E8EF;
+  --baca-text-body: #5B6475;
+  --baca-text-heading: #0B2C5F;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #F6F7FB;
+  color: #5B6475;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbars for clean banking UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f2f6;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd2e0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Pulse animation for NFC and scanning */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.03); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
